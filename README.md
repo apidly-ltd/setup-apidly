@@ -1,5 +1,7 @@
 # setup-apidly
 
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
+[![Docs](https://img.shields.io/badge/docs-apidly.com-informational)](https://apidly.com/docs)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/apidly-ltd/setup-apidly/badge)](https://securityscorecards.dev/viewer/?uri=github.com/apidly-ltd/setup-apidly)
 
 GitHub Action that installs the [Apidly](https://apidly.com) CLI on a runner and, optionally, sets `APIDLY_API_KEY` for the steps that follow.
