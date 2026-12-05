@@ -1,0 +1,30 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        version: [latest, "0.1.58"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: ./
+        id: apidly
+        with:
+          version: ${{ matrix.version }}
+      - name: Check CLI
+        shell: bash
+        run: |
+          apidly --version
+          echo "installed: ${{ steps.apidly.outputs.version }}"

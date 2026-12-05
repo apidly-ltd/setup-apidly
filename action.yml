@@ -1,0 +1,36 @@
+name: "Setup Apidly"
+description: "Install the Apidly CLI (SHA-256 verified) and optionally set APIDLY_API_KEY for later steps."
+author: "APIDLY LTD"
+branding:
+  icon: "cloud"
+  color: "blue"
+inputs:
+  version:
+    description: "CLI version to install, for example 0.1.58, or latest."
+    required: false
+    default: "latest"
+  api-key:
+    description: "Apidly API key. Exported as APIDLY_API_KEY (masked) for later steps. Pass it from a repository secret."
+    required: false
+    default: ""
+outputs:
+  version:
+    description: "The installed Apidly CLI version."
+    value: ${{ steps.install.outputs.version }}
+runs:
+  using: "composite"
+  steps:
+    - name: Mask and export API key
+      if: inputs.api-key != ''
+      shell: bash
+      env:
+        APIDLY_KEY_INPUT: ${{ inputs.api-key }}
+      run: |
+        echo "::add-mask::$APIDLY_KEY_INPUT"
+        echo "APIDLY_API_KEY=$APIDLY_KEY_INPUT" >> "$GITHUB_ENV"
+    - name: Install Apidly CLI
+      id: install
+      shell: bash
+      env:
+        INPUT_VERSION: ${{ inputs.version }}
+      run: bash "${{ github.action_path }}/install.sh"
