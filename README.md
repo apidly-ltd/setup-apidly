@@ -4,6 +4,8 @@
 [![Docs](https://img.shields.io/badge/docs-apidly.com-informational)](https://apidly.com/docs)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/apidly-ltd/setup-apidly/badge)](https://securityscorecards.dev/viewer/?uri=github.com/apidly-ltd/setup-apidly)
 
+![setup-apidly](./docs/social-preview.png)
+
 GitHub Action that installs the [Apidly](https://apidly.com) CLI on a runner and, optionally, sets `APIDLY_API_KEY` for the steps that follow.
 The download is verified against the published SHA-256 before anything is installed.
 
